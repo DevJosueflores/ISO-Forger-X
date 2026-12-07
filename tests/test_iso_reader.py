@@ -13,7 +13,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from nelex_iso_studio.iso_reader import ISOImage, IsoError  # noqa: E402
+from iso_forger_x.iso_reader import ISOImage, IsoError  # noqa: E402
 
 SECTOR = 2048
 
@@ -57,7 +57,7 @@ def _dir_data(extent: int, size: int, children: list[bytes]) -> bytes:
 def build_test_iso() -> bytes:
     """Layout: 16 PVD, 17 terminator, 18 root dir, 19 HELLO.TXT,
     20 SOURCES dir, 21 SETUP.EXE."""
-    hello = b"Hello, Nelex!\n"
+    hello = b"Hello, ISO Forger X!\n"
     setup = b"MZ fake setup\n"
 
     root_children = [
@@ -116,7 +116,7 @@ class TestIsoReader(unittest.TestCase):
             entry = img.find_path("HELLO.TXT")
             self.assertIsNotNone(entry)
             self.assertFalse(entry.is_dir)
-            self.assertEqual(entry.size, len(b"Hello, Nelex!\n"))
+            self.assertEqual(entry.size, len(b"Hello, ISO Forger X!\n"))
             self.assertEqual(entry.extent, 19)
 
     def test_recurses_into_subdirectory(self):
@@ -133,7 +133,7 @@ class TestIsoReader(unittest.TestCase):
             self.assertEqual(len(img.files()), 2)
             self.assertEqual(len(img.dirs()), 1)
             self.assertEqual(img.total_size(),
-                             len(b"Hello, Nelex!\n") + len(b"MZ fake setup\n"))
+                             len(b"Hello, ISO Forger X!\n") + len(b"MZ fake setup\n"))
 
     def test_detect_windows(self):
         with ISOImage(self.iso_path) as img:

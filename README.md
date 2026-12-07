@@ -1,4 +1,4 @@
-# Nelex ISO Studio
+# ISO Forger X
 
 > **PT-BR** | [English](#english) | [Limites honestos](docs/limits.md) | [Arquitetura](docs/architecture.md)
 
@@ -6,11 +6,11 @@
 
 ### O que é
 
-O **Nelex ISO Studio** é um aplicativo de desktop para **inspecionar, personalizar e reconstruir ISOs de instalação do Windows**: abrir uma ISO, ver o que tem dentro dela, marcar programas e componentes para remover, aplicar um preset (Mínimo, Gamer, Privacidade), reconstruir uma ISO inicializável e conferir o resultado — primeiro numa **prévia simulada** e, se quiser, num **test-boot real com QEMU e RAM ajustável (1 a 8 GB)**.
+O **ISO Forger X** é um aplicativo de desktop para **inspecionar, personalizar e reconstruir ISOs de instalação do Windows**: abrir uma ISO, ver o que tem dentro dela, marcar programas e componentes para remover, aplicar um preset (Mínimo, Gamer, Privacidade), reconstruir uma ISO inicializável e conferir o resultado — primeiro numa **prévia simulada** e, se quiser, num **test-boot real com QEMU e RAM ajustável (1 a 8 GB)**.
 
 ### O que NÃO é
 
-**Não é uma máquina virtual mágica que roda Windows sem gastar recursos.** Isso não existe: um Windows de verdade rodando dentro de qualquer programa **sempre** usa CPU e RAM do computador — não há como fugir disso. O Studio é honesto sobre isso:
+**Não é uma máquina virtual mágica que roda Windows sem gastar recursos.** Isso não existe: um Windows de verdade rodando dentro de qualquer programa **sempre** usa CPU e RAM do computador — não há como fugir disso. O ISO Forger X é honesto sobre isso:
 
 - **Inspecionar e editar a ISO** é só manipulação de arquivos — quase nenhum recurso.
 - **A prévia é uma SIMULAÇÃO** — uma área de trabalho de mentira, claramente rotulada, que mostra como o sistema *ficaria*. Nenhum Windows real executa ali.
@@ -18,12 +18,18 @@ O **Nelex ISO Studio** é um aplicativo de desktop para **inspecionar, personali
 
 Leia [docs/limits.md](docs/limits.md) antes de usar. É a verdade nua e crua, sem marketing.
 
+### Prévia do design
+
+![Prévia do ISO Forger X](assets/preview.png)
+
+À esquerda, o assistente de instalação (Inno Setup); à direita, a janela principal real do programa — abas Início / Analisar / Editar / Atualizar / Executar / Configurações, zona de arrastar a ISO, painel "Informações da ISO" e os 6 cartões de ação.
+
 ### Como usar
 
-1. **Abrir ISO** — selecione um arquivo `.iso` do Windows. O Studio lista o conteúdo e detecta a edição.
+1. **Abrir ISO** — selecione um arquivo `.iso` do Windows. O ISO Forger X lista o conteúdo e detecta a edição.
 2. **Marcar para remover** — na lista de programas/componentes, marque o que você quer tirar (ex.: aplicativos AppX pré-instalados).
 3. **Aplicar um preset** — escolha `Mínimo`, `Gamer` ou `Privacidade`, ou combine o preset com suas marcações manuais.
-4. **Reconstruir** — o Studio extrai a ISO, remove os itens do `install.wim` (via DISM no Windows ou wimlib no Linux) e gera uma ISO inicializável nova (via `oscdimg` ou `xorriso`).
+4. **Reconstruir** — o ISO Forger X extrai a ISO, remove os itens do `install.wim` (via DISM no Windows ou wimlib no Linux) e gera uma ISO inicializável nova (via `oscdimg` ou `xorriso`).
 5. **Execução simulada** — veja a área de trabalho simulada do sistema modificado, com os apps removidos ausentes da lista.
 6. **Test-boot opcional (QEMU)** — se quiser provar que a ISO inicializa de verdade, rode o test-boot escolhendo a RAM do teste (1 / 2 / 4 / 8 GB, padrão 2 GB).
 
@@ -37,18 +43,26 @@ Leia [docs/limits.md](docs/limits.md) antes de usar. É a verdade nua e crua, se
 ### Estrutura do projeto
 
 ```
-nelex-iso-studio/
+iso-forger-x/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── assets/
+│   └── preview.png    # prévia do design (assistente + janela principal)
+├── installer-app/     # instalador Windows (Inno Setup 6, sem anúncios)
+│   ├── ISOForgerX.iss # script do instalador
+│   ├── README.md      # como gerar o .exe e o instalador
+│   ├── icon.ico       # ícone do programa/instalador
+│   ├── wizard-image.bmp
+│   └── wizard-small-image.bmp
 ├── docs/
 │   ├── limits.md          # limites honestos (leia primeiro)
 │   ├── architecture.md    # como o aplicativo funciona
 │   └── presentation.html  # apresentação com demonstração animada
 ├── src/
-│   └── nelex_iso_studio/  # pacote Python (só stdlib, GUI tkinter)
+│   └── iso_forger_x/  # pacote Python (só stdlib, GUI tkinter)
 │       ├── __init__.py
-│       ├── __main__.py    # ponto de entrada: python -m nelex_iso_studio
+│       ├── __main__.py    # ponto de entrada: python -m iso_forger_x
 │       ├── app.py         # GUI (tema Orion) + janela de execução simulada
 │       ├── iso_reader.py  # leitor ISO9660 em Python puro
 │       ├── presets.py     # dicionário PRESETS + correspondência
@@ -68,11 +82,11 @@ MIT — veja [LICENSE](LICENSE).
 
 ### What it is
 
-**Nelex ISO Studio** is a desktop application to **inspect, customize and rebuild Windows installation ISOs**: open an ISO, see what's inside it, check programs and components to remove, apply a preset (Minimal, Gaming, Privacy), rebuild a bootable ISO, and check the result — first in a **simulated preview**, and optionally in a **real QEMU test-boot with adjustable RAM (1 to 8 GB)**.
+**ISO Forger X** is a desktop application to **inspect, customize and rebuild Windows installation ISOs**: open an ISO, see what's inside it, check programs and components to remove, apply a preset (Minimal, Gaming, Privacy), rebuild a bootable ISO, and check the result — first in a **simulated preview**, and optionally in a **real QEMU test-boot with adjustable RAM (1 to 8 GB)**.
 
 ### What it is NOT
 
-**It is not a magic virtual machine that runs Windows for free.** That does not exist: a real Windows running inside any program **always** uses the host's CPU and RAM — there is no way around it. The Studio is honest about that:
+**It is not a magic virtual machine that runs Windows for free.** That does not exist: a real Windows running inside any program **always** uses the host's CPU and RAM — there is no way around it. ISO Forger X is honest about that:
 
 - **Inspecting and editing the ISO** is just file manipulation — almost no resources.
 - **The preview is a SIMULATION** — a mock desktop, clearly labelled, showing what the system *would* look like. No real Windows runs there.
@@ -82,10 +96,10 @@ Read [docs/limits.md](docs/limits.md) before using it. It is the plain truth, no
 
 ### How to use
 
-1. **Open ISO** — pick a Windows `.iso` file. The Studio lists its contents and detects the edition.
+1. **Open ISO** — pick a Windows `.iso` file. ISO Forger X lists its contents and detects the edition.
 2. **Check items to remove** — in the programs/components list, check what you want gone (e.g. pre-installed AppX apps).
 3. **Apply a preset** — choose `Minimal`, `Gaming` or `Privacy`, or combine a preset with your manual checks.
-4. **Rebuild** — the Studio extracts the ISO, removes items from `install.wim` (via DISM on Windows or wimlib on Linux) and produces a new bootable ISO (via `oscdimg` or `xorriso`).
+4. **Rebuild** — ISO Forger X extracts the ISO, removes items from `install.wim` (via DISM on Windows or wimlib on Linux) and produces a new bootable ISO (via `oscdimg` or `xorriso`).
 5. **Simulated run** — see the simulated desktop of the modified system, with removed apps absent from the list.
 6. **Optional QEMU test-boot** — if you want proof the ISO actually boots, run the test-boot with the RAM you pick (1 / 2 / 4 / 8 GB, default 2 GB).
 

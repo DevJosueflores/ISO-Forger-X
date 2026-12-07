@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nelex ISO Studio — Apresentação</title>
+<title>ISO Forger X — Apresentação</title>
 <style>
   :root{
     --bg:#070b1a; --bg2:#0c1330; --panel:#111a3d; --panel2:#0e1531;
@@ -197,8 +197,8 @@
 <div class="wrap">
 
   <header>
-    <div class="badge">Nelex ISO Studio &middot; Apresentação</div>
-    <h1><span class="orion">Nelex</span> <span class="studio">ISO Studio</span></h1>
+    <div class="badge">ISO Forger X &middot; Apresentação</div>
+    <h1><span class="orion">ISO Forger</span> <span class="studio">X</span></h1>
     <p class="subtitle">Inspecione, personalize e reconstrua ISOs do Windows — com a verdade sobre o custo de cada modo, escrita na cara do produto.</p>
   </header>
 
@@ -216,7 +216,7 @@
   <section id="truth">
     <h2>A verdade nua e crua</h2>
     <div class="truth">
-      <p>Um Windows de verdade dentro de qualquer programa <strong>sempre usa CPU e RAM do computador</strong>. Editar uma ISO é barato. <strong>Fingir</strong> que está rodando Windows é barato. <strong>Rodar Windows de verdade custa recursos — sempre, em qualquer ferramenta, inclusive nesta.</strong> O Nelex ISO Studio foi construído em cima desse fato, não escondendo ele.</p>
+      <p>Um Windows de verdade dentro de qualquer programa <strong>sempre usa CPU e RAM do computador</strong>. Editar uma ISO é barato. <strong>Fingir</strong> que está rodando Windows é barato. <strong>Rodar Windows de verdade custa recursos — sempre, em qualquer ferramenta, inclusive nesta.</strong> O ISO Forger X foi construído em cima desse fato, não escondendo ele.</p>
     </div>
     <div style="height:20px"></div>
     <table>
@@ -233,18 +233,18 @@
 
   <section id="demo">
     <h2>Demonstração em loop</h2>
-    <p class="lead">Uma janela animada simulando uma pessoa usando o Studio de verdade: abrir a ISO, ver o conteúdo, marcar programas para remover, aplicar um preset e ver o boot simulado.</p>
+    <p class="lead">Uma janela animada simulando uma pessoa usando o ISO Forger X de verdade: abrir a ISO, ver o conteúdo, marcar programas para remover, aplicar um preset e ver o boot simulado.</p>
 
     <div class="demo-shell">
       <div class="demo-head">
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span class="demo-title" id="demoTitle">Nelex ISO Studio — Win11_Pro_x64.iso</span>
+        <span class="demo-title" id="demoTitle">ISO Forger X — Win11_Pro_x64.iso</span>
         <span class="sim-tag">SIMULAÇÃO</span>
       </div>
 
       <div class="demo-stage" id="stage">
         <!-- Scene 1: open ISO -->
-        <div class="scene active" data-title="Nelex ISO Studio — abrir ISO">
+        <div class="scene active" data-title="ISO Forger X — abrir ISO">
           <h4>1 · Abrir a ISO</h4>
           <p class="cap">O usuário escolhe o arquivo de instalação do Windows.</p>
           <div class="mock">
@@ -257,7 +257,7 @@
         </div>
 
         <!-- Scene 2: contents -->
-        <div class="scene" data-title="Nelex ISO Studio — conteúdo da ISO">
+        <div class="scene" data-title="ISO Forger X — conteúdo da ISO">
           <h4>2 · Conteúdo da ISO</h4>
           <p class="cap">Leitura do sistema de arquivos ISO9660 — sem inicializar nada, só arquivos.</p>
           <div class="mock">
@@ -271,7 +271,7 @@
         </div>
 
         <!-- Scene 3: checklist -->
-        <div class="scene" data-title="Nelex ISO Studio — remover programas">
+        <div class="scene" data-title="ISO Forger X — remover programas">
           <h4>3 · Marcar programas para remover</h4>
           <p class="cap">Aplicativos pré-instalados encontrados no <code>install.wim</code>. Marcados = removidos na reconstrução.</p>
           <div class="mock">
@@ -285,7 +285,7 @@
         </div>
 
         <!-- Scene 4: preset + rebuild -->
-        <div class="scene" data-title="Nelex ISO Studio — preset Mínimo + reconstruir">
+        <div class="scene" data-title="ISO Forger X — preset Mínimo + reconstruir">
           <h4>4 · Aplicar preset e reconstruir</h4>
           <p class="cap">Preset <strong>Mínimo</strong> aplicado sobre as marcações manuais. Depois, a reconstrução com DISM/wimlib + oscdimg/xorriso.</p>
           <div class="mock">
@@ -299,13 +299,13 @@
         </div>
 
         <!-- Scene 5: simulated boot -->
-        <div class="scene" data-title="Nelex ISO Studio — boot simulado">
+        <div class="scene" data-title="ISO Forger X — boot simulado">
           <h4>5 · Boot simulado do sistema modificado</h4>
           <p class="cap">Área de trabalho simulada do resultado: os apps removidos não aparecem. Isto é uma <strong>simulação</strong> — nenhum Windows real está rodando aqui.</p>
           <div class="desktop">
             <div class="bootlogo" id="bootLogo">
               <div class="winmark">🪟</div>
-              <p>Windows 11 Pro — modificado pelo Nelex ISO Studio</p>
+              <p>Windows 11 Pro — modificado pelo ISO Forger X</p>
               <div class="spinner"></div>
             </div>
             <div class="icons" id="deskIcons" style="display:none">
@@ -334,13 +334,13 @@
         <div class="dots" id="dots"></div>
       </div>
     </div>
-    <p class="demo-note"><strong>SIMULAÇÃO:</strong> este loop é uma animação. A janela acima não é o aplicativo real nem uma máquina virtual — ela demonstra o fluxo do Studio. O boot mostrado é simulado; o test-boot real (QEMU, RAM ajustável de 1 a 8 GB) é opcional dentro do aplicativo.</p>
+    <p class="demo-note"><strong>SIMULAÇÃO:</strong> este loop é uma animação. A janela acima não é o aplicativo real nem uma máquina virtual — ela demonstra o fluxo do ISO Forger X. O boot mostrado é simulado; o test-boot real (QEMU, RAM ajustável de 1 a 8 GB) é opcional dentro do aplicativo.</p>
   </section>
 
   <section id="how">
     <h2>Como usar</h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div><h3>Abrir ISO</h3><p>Selecione um <code>.iso</code> do Windows. O Studio lista o conteúdo e detecta a edição.</p></div></div>
+      <div class="step"><div class="n">1</div><div><h3>Abrir ISO</h3><p>Selecione um <code>.iso</code> do Windows. O ISO Forger X lista o conteúdo e detecta a edição.</p></div></div>
       <div class="step"><div class="n">2</div><div><h3>Marcar para remover</h3><p>Na lista de programas e componentes, marque o que você quer tirar do <code>install.wim</code>.</p></div></div>
       <div class="step"><div class="n">3</div><div><h3>Aplicar um preset</h3><p>Escolha Mínimo, Gamer ou Privacidade — ou combine o preset com suas marcações manuais.</p></div></div>
       <div class="step"><div class="n">4</div><div><h3>Reconstruir</h3><p>Extração, remoção via DISM (Windows) ou wimlib (Linux) e nova ISO inicializável via oscdimg ou xorriso.</p></div></div>
@@ -361,7 +361,7 @@
   </section>
 
   <footer>
-    Nelex ISO Studio · Licença MIT · Documentação: <a href="limits.md">limits.md</a> · <a href="architecture.md">architecture.md</a><br>
+    ISO Forger X · Licença MIT · Documentação: <a href="limits.md">limits.md</a> · <a href="architecture.md">architecture.md</a><br>
     Este projeto não inclui arquivos do Windows. Use sua própria ISO licenciada.
   </footer>
 </div>
