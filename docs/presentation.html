@@ -208,7 +208,7 @@
     <div class="cards">
       <div class="card yes"><div class="icon">✅</div><h3>É — editor de ISO</h3><p>Abra uma ISO, veja o conteúdo, remova programas e componentes, aplique presets e reconstrua uma ISO inicializável.</p></div>
       <div class="card yes"><div class="icon">👁️</div><h3>É — prévia simulada</h3><p>Uma área de trabalho simulada mostra como o sistema modificado ficaria — rotulada como simulação, sem rodar Windows de verdade.</p></div>
-      <div class="card yes"><div class="icon">🧪</div><h3>É — test-boot com limite</h3><p>Boot real opcional em QEMU, com RAM travada em 1 GB (padrão) e 2 GB no máximo. Real — e por isso custa recursos.</p></div>
+      <div class="card yes"><div class="icon">🧪</div><h3>É — test-boot com limite</h3><p>Boot real opcional em QEMU, com RAM ajustável: 1, 2, 4 ou 8 GB (padrão 2 GB). Real — e por isso custa recursos: mais RAM, mais RAM do PC usada.</p></div>
       <div class="card no"><div class="icon">🚫</div><h3>Não é — VM sem custo</h3><p>Não existe Windows rodando sem CPU e RAM. Quem promete isso está mostrando uma simulação ou escondendo o custo.</p></div>
     </div>
   </section>
@@ -224,7 +224,7 @@
       <tbody>
         <tr><td>Inspeção / edição da ISO</td><td>Não</td><td>Desprezível (só arquivos)</td><td>O que tem dentro da ISO</td></tr>
         <tr><td>Prévia simulada</td><td>Não — desktop de mentira</td><td>Desprezível (só interface)</td><td>Como o resultado deve ficar</td></tr>
-        <tr><td>Test-boot QEMU</td><td>Sim</td><td>Sim — até o limite de 1–2 GB</td><td>Que a ISO realmente inicializa</td></tr>
+        <tr><td>Test-boot QEMU</td><td>Sim</td><td>Sim — até a RAM escolhida (1–8 GB)</td><td>Que a ISO realmente inicializa</td></tr>
       </tbody>
     </table>
     <div style="height:16px"></div>
@@ -334,7 +334,7 @@
         <div class="dots" id="dots"></div>
       </div>
     </div>
-    <p class="demo-note"><strong>SIMULAÇÃO:</strong> este loop é uma animação. A janela acima não é o aplicativo real nem uma máquina virtual — ela demonstra o fluxo do Studio. O boot mostrado é simulado; o test-boot real (QEMU, RAM limitada) é opcional dentro do aplicativo.</p>
+    <p class="demo-note"><strong>SIMULAÇÃO:</strong> este loop é uma animação. A janela acima não é o aplicativo real nem uma máquina virtual — ela demonstra o fluxo do Studio. O boot mostrado é simulado; o test-boot real (QEMU, RAM ajustável de 1 a 8 GB) é opcional dentro do aplicativo.</p>
   </section>
 
   <section id="how">
@@ -345,18 +345,18 @@
       <div class="step"><div class="n">3</div><div><h3>Aplicar um preset</h3><p>Escolha Mínimo, Gamer ou Privacidade — ou combine o preset com suas marcações manuais.</p></div></div>
       <div class="step"><div class="n">4</div><div><h3>Reconstruir</h3><p>Extração, remoção via DISM (Windows) ou wimlib (Linux) e nova ISO inicializável via oscdimg ou xorriso.</p></div></div>
       <div class="step"><div class="n">5</div><div><h3>Execução simulada</h3><p>Veja a área de trabalho simulada do sistema modificado — rotulada como simulação.</p></div></div>
-      <div class="step"><div class="n">6</div><div><h3>Test-boot opcional (QEMU)</h3><p>Prove que a ISO inicializa de verdade, com no máximo 2 GB de RAM. Opcional e com custo real de recursos.</p></div></div>
+      <div class="step"><div class="n">6</div><div><h3>Test-boot opcional (QEMU)</h3><p>Prove que a ISO inicializa de verdade, com a RAM que você escolher (1 / 2 / 4 / 8 GB, padrão 2 GB). Opcional e com custo real de recursos.</p></div></div>
     </div>
   </section>
 
   <section id="arch">
     <h2>Arquitetura (resumo)</h2>
-    <p class="lead">Leitor ISO9660 em Python puro · presets definidos em <code>presets.py</code> · reconstrução via DISM/oscdimg ou wimlib/xorriso · simulador (janela mock no app) · QEMU com RAM travada em 1 GB (padrão) / 2 GB (máx.). Detalhes em <code>docs/architecture.md</code>.</p>
+    <p class="lead">Leitor ISO9660 em Python puro · presets definidos em <code>presets.py</code> · reconstrução via DISM/oscdimg ou wimlib/xorriso · simulador (janela mock no app) · QEMU com RAM ajustável: 1 / 2 / 4 / 8 GB (padrão 2 GB, máx. 8 GB). Detalhes em <code>docs/architecture.md</code>.</p>
     <div class="cards">
       <div class="card"><h3>📀 ISO9660 Reader</h3><p>Lê a ISO sem montar, detecta a edição e lista os artefatos de instalação do Windows.</p></div>
       <div class="card"><h3>🎛️ Presets Engine</h3><p>Presets em <code>presets.py</code>, validados contra o conteúdo real da ISO — nada é removido às cegas.</p></div>
       <div class="card"><h3>🔧 Rebuild Engine</h3><p>DISM/wimlib para o WIM, oscdimg/xorriso para a ISO inicializável.</p></div>
-      <div class="card"><h3>🖥️ Simulator + QEMU</h3><p>Prévia simulada (sem custo) ou boot real com RAM limitada (com custo).</p></div>
+      <div class="card"><h3>🖥️ Simulator + QEMU</h3><p>Prévia simulada (sem custo) ou boot real com RAM ajustável (com custo).</p></div>
     </div>
   </section>
 

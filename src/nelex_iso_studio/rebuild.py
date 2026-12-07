@@ -134,22 +134,38 @@ def run_rebuild(source_dir: str, output_iso: str,
 
 
 # ------------------------------------------------------------- QEMU check
-QEMU_DEFAULT_RAM_MB = 1024
-QEMU_MAX_RAM_MB = 2048
+# Test-boot RAM is user-selectable: 1 / 2 / 4 / 8 GB.
+# Default 2 GB, hard maximum 8 GB (Josué's correction, 2026-12-07:
+# the test VM must be able to stretch, not be stuck at 1 GB).
+# More RAM = more host RAM used while the test VM runs — there is
+# still no zero-cost VM; the cap is a ceiling, not a free lunch.
+QEMU_DEFAULT_RAM_MB = 2048
+QEMU_MAX_RAM_MB = 8192
+QEMU_RAM_OPTIONS_MB = (1024, 2048, 4096, 8192)
 
 
 def qemu_command(iso_path: str, ram_mb: int = QEMU_DEFAULT_RAM_MB) -> list[str]:
-    """Build a capped QEMU test-boot command. Raises RebuildError if
-    QEMU is missing or the RAM request exceeds the hard cap."""
+    """Build a QEMU test-boot command with user-selected RAM.
+
+    RAM must be one of QEMU_RAM_OPTIONS_MB (1/2/4/8 GB). Raises
+    RebuildError if QEMU is missing or the RAM request is invalid
+    or exceeds the 8 GB hard cap."""
+    # Validate RAM first, so a bad request is rejected even on a
+    # machine without QEMU installed.
+    if ram_mb not in QEMU_RAM_OPTIONS_MB:
+        raise RebuildError(
+            f"RAM request {ram_mb} MB is not a supported option. "
+            f"Choose one of {', '.join(str(m) for m in QEMU_RAM_OPTIONS_MB)} MB "
+            f"(1 / 2 / 4 / 8 GB), max {QEMU_MAX_RAM_MB} MB.")
+    if ram_mb > QEMU_MAX_RAM_MB:
+        raise RebuildError(
+            f"RAM request {ram_mb} MB exceeds the hard cap of "
+            f"{QEMU_MAX_RAM_MB} MB. Lower it and retry.")
     if shutil.which("qemu-system-x86_64") is None:
         raise RebuildError(
             "QEMU is not installed on this machine.\n"
             "Install it with: sudo apt install qemu-system-x86\n"
             "No virtual machine was started.")
-    if ram_mb > QEMU_MAX_RAM_MB:
-        raise RebuildError(
-            f"RAM request {ram_mb} MB exceeds the hard cap of "
-            f"{QEMU_MAX_RAM_MB} MB. Lower it and retry.")
     if not os.path.isfile(iso_path):
         raise RebuildError(f"ISO not found: {iso_path}")
     return ["qemu-system-x86_64",

@@ -9,9 +9,10 @@ Honesty rules enforced here:
   as an estimate — removal itself happens only at rebuild time.
 - "Simulated run" opens a window clearly labelled SIMULATION; it is
   NOT a real VM and never claims to boot the ISO.
-- "Test boot (QEMU)" only runs when qemu-system-x86_64 exists, with a
-  hard RAM cap (default 1 GB, max 2 GB) and a warning dialog stating
-  it WILL use host CPU/RAM. If QEMU is missing, it explains how to
+- "Test boot (QEMU)" only runs when qemu-system-x86_64 exists, with
+  user-selectable RAM (1 / 2 / 4 / 8 GB, default 2 GB, max 8 GB) and a
+  warning dialog stating it WILL use host CPU/RAM — more RAM selected
+  means more host RAM used. If QEMU is missing, it explains how to
   install it instead of pretending.
 """
 
@@ -25,7 +26,8 @@ from tkinter import filedialog, messagebox, ttk
 
 from .iso_reader import ISOImage, IsoError
 from .presets import PRESETS, match_entries, preset_description
-from .rebuild import (QEMU_DEFAULT_RAM_MB, QEMU_MAX_RAM_MB, RebuildError,
+from .rebuild import (QEMU_DEFAULT_RAM_MB, QEMU_MAX_RAM_MB,
+                      QEMU_RAM_OPTIONS_MB, RebuildError,
                       check_tools, missing_tools_report, qemu_command)
 
 # Orion dark theme
@@ -58,6 +60,7 @@ class App(tk.Tk):
         self.configure(bg=BG)
         self.iso: ISOImage | None = None
         self.iso_path = ""
+        self.test_ram_mb = QEMU_DEFAULT_RAM_MB  # 2 GB; selectable 1/2/4/8 GB
         self.checked: set[str] = set()   # entry paths marked for removal
         self._style()
         self._build()
@@ -107,8 +110,19 @@ class App(tk.Tk):
                        ).pack(side="left", padx=3)
         ttk.Button(toolbar, text="Simulated run",
                    command=self.simulated_run).pack(side="left", padx=(12, 3))
-        ttk.Button(toolbar, text="Test boot (QEMU, capped)",
+        ttk.Button(toolbar, text="Test boot (QEMU)",
                    command=self.test_boot).pack(side="left", padx=3)
+        ttk.Label(toolbar, text="RAM do teste:",
+                  style="Muted.TLabel").pack(side="left", padx=(12, 2))
+        self.ram_var = tk.StringVar(
+            value=f"{QEMU_DEFAULT_RAM_MB // 1024} GB")
+        self.ram_combo = ttk.Combobox(
+            toolbar, textvariable=self.ram_var, width=6, state="readonly",
+            values=[f"{m // 1024} GB" for m in QEMU_RAM_OPTIONS_MB])
+        self.ram_combo.pack(side="left", padx=2)
+        self.ram_combo.bind("<<ComboboxSelected>>", self._on_ram_selected)
+        ttk.Label(toolbar, text="(mais RAM = mais RAM do PC usada)",
+                  style="Muted.TLabel").pack(side="left", padx=2)
 
         self.info_label = ttk.Label(self, text="No ISO loaded.",
                                     style="Muted.TLabel")
@@ -139,6 +153,21 @@ class App(tk.Tk):
         ttk.Label(status, text="Removal is planned here, applied via "
                   "DISM/wimlib at rebuild on Windows.",
                   style="Muted.TLabel").pack(side="right")
+
+    def _on_ram_selected(self, event=None):
+        """Keep self.test_ram_mb in sync with the RAM combobox."""
+        try:
+            gb = int(self.ram_var.get().split()[0])
+        except (ValueError, IndexError):
+            self.ram_var.set(f"{QEMU_DEFAULT_RAM_MB // 1024} GB")
+            self.test_ram_mb = QEMU_DEFAULT_RAM_MB
+            return
+        mb = gb * 1024
+        if mb in QEMU_RAM_OPTIONS_MB:
+            self.test_ram_mb = mb
+        else:
+            self.ram_var.set(f"{QEMU_DEFAULT_RAM_MB // 1024} GB")
+            self.test_ram_mb = QEMU_DEFAULT_RAM_MB
 
     # -- ISO loading ------------------------------------------------------
     def open_iso(self):
@@ -311,16 +340,18 @@ class App(tk.Tk):
                 "  Ubuntu/Debian:  sudo apt install qemu-system-x86\n"
                 "  Windows:        download QEMU from qemu.org and add "
                 "it to PATH.\n\n"
-                "After installing, this button will offer a capped "
-                "test boot (max 2 GB RAM).")
+                "After installing, this button will offer a "
+                "test boot with selectable RAM (1 / 2 / 4 / 8 GB, "
+                "default 2 GB).")
             return
-        ram = QEMU_DEFAULT_RAM_MB
+        ram = self.test_ram_mb
         ok = messagebox.askyesno(
             "Test boot with QEMU?",
             "This will start a REAL virtual machine from the ISO.\n\n"
-            f"It WILL use host CPU and RAM (capped at {ram} MB, "
-            f"hard max {QEMU_MAX_RAM_MB} MB) until you close the QEMU "
-            "window.\n\n"
+            f"It WILL use host CPU and RAM: {ram} MB selected "
+            f"(max {QEMU_MAX_RAM_MB} MB). More RAM selected = more "
+            "host RAM used while the test VM runs — there is no "
+            "zero-cost VM.\n\n"
             "The ISO is opened read-only (-snapshot): nothing is "
             "written back to it.\n\n"
             "Start the test boot?")
@@ -339,7 +370,9 @@ class App(tk.Tk):
             return
         messagebox.showinfo(
             "QEMU started",
-            f"QEMU test boot started with {ram} MB RAM (capped).\n"
+            f"QEMU test boot started with {ram} MB RAM "
+            f"({ram // 1024} GB).\n"
+            "That RAM is host RAM in use while the VM runs.\n"
             "Close the QEMU window to stop it.")
 
     # -- tools report -----------------------------------------------------

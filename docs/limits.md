@@ -36,15 +36,16 @@ The "Run" / preview button shows a **mock desktop**: an animated, scripted simul
 If you want to actually boot the modified ISO, the Studio can launch it in **QEMU** — a real virtual machine. That means:
 
 - It **does** use host CPU and RAM, like any VM. There is no way to avoid it.
-- RAM is capped: **1 GB by default, 2 GB maximum**. The cap is enforced by the Studio, not a suggestion — you cannot raise it in the UI.
+- RAM is **adjustable: 1 / 2 / 4 / 8 GB, 2 GB by default, 8 GB maximum**. Pick the amount in the "RAM do teste" selector next to the Test boot button — the Studio lets the test VM stretch, it does not lock it at 1 GB.
+- More RAM selected = more host RAM used while the test VM runs. The 8 GB ceiling is a maximum, not a free lunch: an 8 GB test VM needs 8 GB of real host RAM for as long as it runs.
 - The test-boot is optional, slow on weak machines, and intended only to verify that the ISO boots and the installer starts. It is not a way to "use Windows for free".
-- If your machine has 4 GB of RAM total, a 1 GB VM will leave you with ~3 GB. Plan accordingly.
+- If your machine has 4 GB of RAM total, do not pick 8 GB — a 2 GB VM will leave you with ~2 GB. Plan accordingly.
 
 | Mode | Real Windows running? | Host CPU/RAM used? | What it proves |
 |---|---|---|---|
 | ISO inspection / editing | No | Negligible (file I/O only) | What's inside the ISO, what was removed |
 | Simulated preview | No — mock desktop | Negligible (UI only) | What the result should look like |
-| QEMU test-boot | **Yes** | **Yes — up to the 1–2 GB cap** | That the ISO actually boots |
+| QEMU test-boot | **Yes** | **Yes — up to the RAM you pick (1–8 GB)** | That the ISO actually boots |
 
 ## Other hard limits
 

@@ -6,7 +6,7 @@
 
 ### O que é
 
-O **Nelex ISO Studio** é um aplicativo de desktop para **inspecionar, personalizar e reconstruir ISOs de instalação do Windows**: abrir uma ISO, ver o que tem dentro dela, marcar programas e componentes para remover, aplicar um preset (Mínimo, Gamer, Privacidade), reconstruir uma ISO inicializável e conferir o resultado — primeiro numa **prévia simulada** e, se quiser, num **test-boot real com QEMU e limite rígido de RAM**.
+O **Nelex ISO Studio** é um aplicativo de desktop para **inspecionar, personalizar e reconstruir ISOs de instalação do Windows**: abrir uma ISO, ver o que tem dentro dela, marcar programas e componentes para remover, aplicar um preset (Mínimo, Gamer, Privacidade), reconstruir uma ISO inicializável e conferir o resultado — primeiro numa **prévia simulada** e, se quiser, num **test-boot real com QEMU e RAM ajustável (1 a 8 GB)**.
 
 ### O que NÃO é
 
@@ -14,7 +14,7 @@ O **Nelex ISO Studio** é um aplicativo de desktop para **inspecionar, personali
 
 - **Inspecionar e editar a ISO** é só manipulação de arquivos — quase nenhum recurso.
 - **A prévia é uma SIMULAÇÃO** — uma área de trabalho de mentira, claramente rotulada, que mostra como o sistema *ficaria*. Nenhum Windows real executa ali.
-- **O test-boot com QEMU é real — e por isso custa recursos**, com limite de **1 GB de RAM por padrão e 2 GB no máximo**.
+- **O test-boot com QEMU é real — e por isso custa recursos**, com RAM **ajustável de 1 a 8 GB (padrão 2 GB)** — quanto mais RAM você escolher, mais RAM do seu PC é usada durante o teste.
 
 Leia [docs/limits.md](docs/limits.md) antes de usar. É a verdade nua e crua, sem marketing.
 
@@ -25,7 +25,7 @@ Leia [docs/limits.md](docs/limits.md) antes de usar. É a verdade nua e crua, se
 3. **Aplicar um preset** — escolha `Mínimo`, `Gamer` ou `Privacidade`, ou combine o preset com suas marcações manuais.
 4. **Reconstruir** — o Studio extrai a ISO, remove os itens do `install.wim` (via DISM no Windows ou wimlib no Linux) e gera uma ISO inicializável nova (via `oscdimg` ou `xorriso`).
 5. **Execução simulada** — veja a área de trabalho simulada do sistema modificado, com os apps removidos ausentes da lista.
-6. **Test-boot opcional (QEMU)** — se quiser provar que a ISO inicializa de verdade, rode o test-boot com no máximo 2 GB de RAM.
+6. **Test-boot opcional (QEMU)** — se quiser provar que a ISO inicializa de verdade, rode o test-boot escolhendo a RAM do teste (1 / 2 / 4 / 8 GB, padrão 2 GB).
 
 ### Requisitos
 
@@ -68,7 +68,7 @@ MIT — veja [LICENSE](LICENSE).
 
 ### What it is
 
-**Nelex ISO Studio** is a desktop application to **inspect, customize and rebuild Windows installation ISOs**: open an ISO, see what's inside it, check programs and components to remove, apply a preset (Minimal, Gaming, Privacy), rebuild a bootable ISO, and check the result — first in a **simulated preview**, and optionally in a **real QEMU test-boot with a strict RAM cap**.
+**Nelex ISO Studio** is a desktop application to **inspect, customize and rebuild Windows installation ISOs**: open an ISO, see what's inside it, check programs and components to remove, apply a preset (Minimal, Gaming, Privacy), rebuild a bootable ISO, and check the result — first in a **simulated preview**, and optionally in a **real QEMU test-boot with adjustable RAM (1 to 8 GB)**.
 
 ### What it is NOT
 
@@ -76,7 +76,7 @@ MIT — veja [LICENSE](LICENSE).
 
 - **Inspecting and editing the ISO** is just file manipulation — almost no resources.
 - **The preview is a SIMULATION** — a mock desktop, clearly labelled, showing what the system *would* look like. No real Windows runs there.
-- **The QEMU test-boot is real — and therefore costs resources**, capped at **1 GB of RAM by default, 2 GB maximum**.
+- **The QEMU test-boot is real — and therefore costs resources**, with RAM **adjustable from 1 to 8 GB (default 2 GB)** — the more RAM you pick, the more host RAM is used during the test.
 
 Read [docs/limits.md](docs/limits.md) before using it. It is the plain truth, no marketing.
 
@@ -87,7 +87,7 @@ Read [docs/limits.md](docs/limits.md) before using it. It is the plain truth, no
 3. **Apply a preset** — choose `Minimal`, `Gaming` or `Privacy`, or combine a preset with your manual checks.
 4. **Rebuild** — the Studio extracts the ISO, removes items from `install.wim` (via DISM on Windows or wimlib on Linux) and produces a new bootable ISO (via `oscdimg` or `xorriso`).
 5. **Simulated run** — see the simulated desktop of the modified system, with removed apps absent from the list.
-6. **Optional QEMU test-boot** — if you want proof the ISO actually boots, run the test-boot with at most 2 GB of RAM.
+6. **Optional QEMU test-boot** — if you want proof the ISO actually boots, run the test-boot with the RAM you pick (1 / 2 / 4 / 8 GB, default 2 GB).
 
 ### Requirements
 

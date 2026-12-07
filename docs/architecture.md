@@ -6,7 +6,7 @@ Nelex ISO Studio is a desktop application for inspecting, customizing and rebuil
 
 1. **Inspect / edit** — read an ISO, list its contents, remove components, rebuild.
 2. **Simulated preview** — a mock desktop showing the intended result (not a VM).
-3. **Capped QEMU test-boot** — optionally boot the rebuilt ISO in a real VM with a strict RAM cap (1 GB default, 2 GB max).
+3. **QEMU test-boot with adjustable RAM** — optionally boot the rebuilt ISO in a real VM with RAM you pick: 1 / 2 / 4 / 8 GB (2 GB default, 8 GB max). More RAM = more host RAM used.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -65,7 +65,7 @@ ISO ──► extract tree ──► apply preset + user removals ──► serv
 - Optional, launched only from the explicit "Test-boot (QEMU)" action, and only when `qemu-system-x86_64` exists — otherwise the app explains how to install it instead of pretending.
 - Command built with hard limits, e.g.:
   `qemu-system-x86_64 -m 1024 -smp 2 -cdrom output.iso -boot d`
-- RAM: **1024 MB default, 2048 MB maximum** (`QEMU_DEFAULT_RAM_MB` / `QEMU_MAX_RAM_MB`); `qemu_command()` raises if asked for more. A warning dialog states the test-boot **will** use host CPU/RAM.
+- RAM: **selectable 1024 / 2048 / 4096 / 8192 MB** (`QEMU_RAM_OPTIONS_MB`), **2048 MB default, 8192 MB maximum** (`QEMU_DEFAULT_RAM_MB` / `QEMU_MAX_RAM_MB`); `qemu_command()` raises if asked for anything else. A warning dialog states the test-boot **will** use host CPU/RAM — and that more RAM selected means more host RAM used.
 - The VM is a throwaway test: no shared folders, no network by default, snapshot mode (`-snapshot`) so the test never writes back into the ISO.
 
 ## Project layout
@@ -104,4 +104,4 @@ nelex-iso-studio/
 2. User checks items to remove and/or picks a preset → preset engine produces a removal manifest.
 3. User clicks Rebuild → rebuilder extracts, services the WIM, rebuilds a bootable ISO.
 4. User clicks Simulated Run → simulator renders the mock desktop from the manifest.
-5. User clicks Test-boot (optional) → QEMU boots the rebuilt ISO with ≤ 2 GB RAM.
+5. User clicks Test-boot (optional) → QEMU boots the rebuilt ISO with the RAM they picked (1 / 2 / 4 / 8 GB, default 2 GB).
