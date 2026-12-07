@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelex ISO Studio — Apresentação</title>
+<style>
+  :root{
+    --bg:#070b1a; --bg2:#0c1330; --panel:#111a3d; --panel2:#0e1531;
+    --line:#24306b; --text:#e8ecff; --muted:#9aa7d8; --dim:#6b78ad;
+    --accent:#ffb454; --accent2:#5fd3ff; --ok:#57d977; --warn:#ff6b6b;
+    --star:#cfe0ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    line-height:1.6; overflow-x:hidden;
+  }
+  /* starfield (pure CSS, no external assets) */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 8%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 58% 18%, #cfe0ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 76% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 12%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 22% 48%, #cfe0ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 45% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 55%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 93% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 5% 78%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 30% 88%, #cfe0ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 82% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1200px 500px at 70% -10%, rgba(95,211,255,.14), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(255,180,84,.10), transparent 60%),
+      linear-gradient(180deg,#070b1a 0%,#0a1026 55%,#070b1a 100%);
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+  header{padding:84px 0 40px;text-align:center}
+  .badge{
+    display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 16px;background:rgba(95,211,255,.07);margin-bottom:22px;
+  }
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+  h1 .orion{color:var(--accent)}
+  h1 .studio{color:var(--accent2)}
+  .subtitle{color:var(--muted);font-size:19px;max-width:680px;margin:18px auto 0}
+  section{padding:56px 0}
+  h2{font-size:30px;margin-bottom:8px;letter-spacing:-.01em}
+  h2::after{content:"";display:block;width:64px;height:3px;background:var(--accent);margin-top:12px;border-radius:2px}
+  .lead{color:var(--muted);max-width:760px;margin-bottom:28px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);border-radius:14px;padding:22px;
+  }
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .icon{font-size:26px;margin-bottom:10px}
+  .yes{border-top:3px solid var(--ok)}
+  .no{border-top:3px solid var(--warn)}
+  .truth{
+    border:1px solid var(--accent);border-radius:14px;padding:26px;
+    background:linear-gradient(180deg,rgba(255,180,84,.10),rgba(255,180,84,.03));
+  }
+  .truth p{color:var(--text);font-size:17px}
+  .truth strong{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--accent2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  td{color:var(--muted)}
+  td:first-child{color:var(--text);font-weight:600}
+  .steps{counter-reset:step;display:grid;gap:12px}
+  .step{
+    display:flex;gap:18px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+  }
+  .step .n{
+    flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#1a1206;font-weight:800;font-size:17px;
+  }
+  .step h3{font-size:17px}
+  .step p{color:var(--muted);font-size:15px}
+  /* ------- demo loop ------- */
+  .demo-shell{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  .demo-head{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;
+    background:#0a0f26;border-bottom:1px solid var(--line);
+  }
+  .dot{width:12px;height:12px;border-radius:50%}
+  .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+  .demo-title{font-size:13px;color:var(--muted);margin-left:6px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sim-tag{
+    font-size:11px;font-weight:800;letter-spacing:.14em;color:#1a1206;
+    background:var(--accent);border-radius:6px;padding:4px 10px;white-space:nowrap;
+  }
+  .demo-stage{
+    position:relative;min-height:380px;background:#0a0f26;padding:22px;
+    display:flex;flex-direction:column;
+  }
+  .scene{display:none;animation:fadeIn .45s ease}
+  .scene.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .scene h4{font-size:19px;margin-bottom:4px}
+  .scene .cap{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .mock{
+    background:#101838;border:1px solid var(--line);border-radius:10px;
+    padding:16px;font-size:14px;
+  }
+  .mock .row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px}
+  .mock .row:nth-child(odd){background:rgba(255,255,255,.03)}
+  .mock .file{font-family:Consolas,monospace;color:#cfe0ff}
+  .mock .size{margin-left:auto;color:var(--dim);font-size:12px;font-family:Consolas,monospace}
+  .check{
+    width:20px;height:20px;border-radius:5px;border:2px solid var(--dim);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    font-size:13px;color:#06210f;font-weight:800;
+  }
+  .check.on{background:var(--ok);border-color:var(--ok)}
+  .check.off{background:transparent}
+  .appname{flex:1}
+  .removed{color:var(--dim);text-decoration:line-through}
+  .pill{display:inline-block;font-size:12px;border-radius:999px;padding:3px 10px;font-weight:700}
+  .pill.blue{background:rgba(95,211,255,.15);color:var(--accent2)}
+  .pill.gold{background:rgba(255,180,84,.15);color:var(--accent)}
+  .pill.green{background:rgba(87,217,119,.15);color:var(--ok)}
+  .bar{height:12px;background:#1a2450;border-radius:999px;overflow:hidden;margin:14px 0 6px}
+  .bar > div{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px;transition:width .5s ease}
+  .bar-label{font-size:13px;color:var(--muted);font-family:Consolas,monospace}
+  /* mock desktop */
+  .desktop{
+    background:linear-gradient(160deg,#1b2f6b,#0d1531 70%);
+    border:1px solid var(--line);border-radius:10px;min-height:230px;
+    padding:16px;position:relative;overflow:hidden;
+  }
+  .desktop .icons{display:flex;gap:18px;flex-wrap:wrap}
+  .dicon{width:76px;text-align:center;font-size:12px;color:#dbe4ff}
+  .dicon .glyph{
+    width:46px;height:46px;margin:0 auto 6px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  }
+  .taskbar{
+    position:absolute;left:0;right:0;bottom:0;height:38px;background:rgba(5,8,20,.85);
+    display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13px;
+  }
+  .taskbar .win{width:26px;height:26px;border-radius:6px;background:var(--accent2);display:flex;align-items:center;justify-content:center;font-weight:800;color:#06202e}
+  .taskbar .clock{margin-left:auto;color:var(--muted);font-size:12px;font-family:Consolas,monospace}
+  .bootlogo{text-align:center;padding:34px 0 10px}
+  .bootlogo .winmark{font-size:52px}
+  .bootlogo p{color:var(--muted);font-size:14px;margin-top:6px}
+  .spinner{
+    width:34px;height:34px;margin:18px auto 0;border-radius:50%;
+    border:3px solid rgba(255,255,255,.18);border-top-color:var(--accent2);
+    animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* controls */
+  .demo-controls{
+    display:flex;align-items:center;gap:10px;padding:14px 16px;
+    background:#0a0f26;border-top:1px solid var(--line);flex-wrap:wrap;
+  }
+  .btn{
+    cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);
+    border-radius:9px;padding:9px 18px;font-size:14px;font-weight:700;
+  }
+  .btn:hover{border-color:var(--accent2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#1a1206}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .progress{flex:1;min-width:140px;height:8px;background:#1a2450;border-radius:999px;overflow:hidden}
+  .progress > div{height:100%;background:var(--accent2);width:0%;transition:width .4s linear}
+  .step-label{font-size:13px;color:var(--muted);font-family:Consolas,monospace;white-space:nowrap}
+  .dots{display:flex;gap:6px}
+  .dots button{
+    width:10px;height:10px;border-radius:50%;border:none;background:#2a3570;cursor:pointer;padding:0;
+  }
+  .dots button.on{background:var(--accent)}
+  .demo-note{
+    margin-top:14px;font-size:13px;color:var(--muted);text-align:center;
+  }
+  .demo-note strong{color:var(--accent)}
+  footer{padding:48px 0 64px;text-align:center;color:var(--dim);font-size:13px}
+  footer a{color:var(--accent2)}
+  @media (max-width:640px){
+    .demo-stage{min-height:420px;padding:16px}
+    .step{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">Nelex ISO Studio &middot; Apresentação</div>
+    <h1><span class="orion">Nelex</span> <span class="studio">ISO Studio</span></h1>
+    <p class="subtitle">Inspecione, personalize e reconstrua ISOs do Windows — com a verdade sobre o custo de cada modo, escrita na cara do produto.</p>
+  </header>
+
+  <section id="what">
+    <h2>O que é — e o que não é</h2>
+    <p class="lead">Um estúdio de customização de ISO. Não uma máquina virtual milagrosa.</p>
+    <div class="cards">
+      <div class="card yes"><div class="icon">✅</div><h3>É — editor de ISO</h3><p>Abra uma ISO, veja o conteúdo, remova programas e componentes, aplique presets e reconstrua uma ISO inicializável.</p></div>
+      <div class="card yes"><div class="icon">👁️</div><h3>É — prévia simulada</h3><p>Uma área de trabalho simulada mostra como o sistema modificado ficaria — rotulada como simulação, sem rodar Windows de verdade.</p></div>
+      <div class="card yes"><div class="icon">🧪</div><h3>É — test-boot com limite</h3><p>Boot real opcional em QEMU, com RAM travada em 1 GB (padrão) e 2 GB no máximo. Real — e por isso custa recursos.</p></div>
+      <div class="card no"><div class="icon">🚫</div><h3>Não é — VM sem custo</h3><p>Não existe Windows rodando sem CPU e RAM. Quem promete isso está mostrando uma simulação ou escondendo o custo.</p></div>
+    </div>
+  </section>
+
+  <section id="truth">
+    <h2>A verdade nua e crua</h2>
+    <div class="truth">
+      <p>Um Windows de verdade dentro de qualquer programa <strong>sempre usa CPU e RAM do computador</strong>. Editar uma ISO é barato. <strong>Fingir</strong> que está rodando Windows é barato. <strong>Rodar Windows de verdade custa recursos — sempre, em qualquer ferramenta, inclusive nesta.</strong> O Nelex ISO Studio foi construído em cima desse fato, não escondendo ele.</p>
+    </div>
+    <div style="height:20px"></div>
+    <table>
+      <thead><tr><th>Modo</th><th>Windows real rodando?</th><th>Custo no host</th><th>O que prova</th></tr></thead>
+      <tbody>
+        <tr><td>Inspeção / edição da ISO</td><td>Não</td><td>Desprezível (só arquivos)</td><td>O que tem dentro da ISO</td></tr>
+        <tr><td>Prévia simulada</td><td>Não — desktop de mentira</td><td>Desprezível (só interface)</td><td>Como o resultado deve ficar</td></tr>
+        <tr><td>Test-boot QEMU</td><td>Sim</td><td>Sim — até o limite de 1–2 GB</td><td>Que a ISO realmente inicializa</td></tr>
+      </tbody>
+    </table>
+    <div style="height:16px"></div>
+    <p class="lead" style="margin-bottom:0">Detalhes completos em <code>docs/limits.md</code> — incluindo: remover AppX do <code>install.wim</code> exige DISM (Windows) ou wimlib (Linux); programas de 64 bits nunca rodam no XP de 32 bits; e o suporte ao XP terminou em 2014.</p>
+  </section>
+
+  <section id="demo">
+    <h2>Demonstração em loop</h2>
+    <p class="lead">Uma janela animada simulando uma pessoa usando o Studio de verdade: abrir a ISO, ver o conteúdo, marcar programas para remover, aplicar um preset e ver o boot simulado.</p>
+
+    <div class="demo-shell">
+      <div class="demo-head">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="demo-title" id="demoTitle">Nelex ISO Studio — Win11_Pro_x64.iso</span>
+        <span class="sim-tag">SIMULAÇÃO</span>
+      </div>
+
+      <div class="demo-stage" id="stage">
+        <!-- Scene 1: open ISO -->
+        <div class="scene active" data-title="Nelex ISO Studio — abrir ISO">
+          <h4>1 · Abrir a ISO</h4>
+          <p class="cap">O usuário escolhe o arquivo de instalação do Windows.</p>
+          <div class="mock">
+            <div class="row"><span>📁</span><span class="file">Downloads</span><span class="size">12 itens</span></div>
+            <div class="row" style="background:rgba(95,211,255,.14);border:1px solid rgba(95,211,255,.35)"><span>💿</span><span class="file">Win11_Pro_x64.iso</span><span class="size">6,4 GB · selecionado</span></div>
+            <div class="row"><span>📁</span><span class="file">Documentos</span><span class="size">38 itens</span></div>
+            <div class="row"><span>💿</span><span class="file">Win10_LTSC_x64.iso</span><span class="size">4,9 GB</span></div>
+          </div>
+          <p style="margin-top:14px;font-size:14px;color:var(--muted)">Abrindo… <span class="pill blue">ISO9660</span> <span class="pill blue">Edição detectada: Windows 11 Pro</span></p>
+        </div>
+
+        <!-- Scene 2: contents -->
+        <div class="scene" data-title="Nelex ISO Studio — conteúdo da ISO">
+          <h4>2 · Conteúdo da ISO</h4>
+          <p class="cap">Leitura do sistema de arquivos ISO9660 — sem inicializar nada, só arquivos.</p>
+          <div class="mock">
+            <div class="row"><span>📂</span><span class="file">/boot/</span><span class="size">etfsboot.com · efisys.bin</span></div>
+            <div class="row"><span>📂</span><span class="file">/efi/microsoft/boot/</span><span class="size">boot UEFI</span></div>
+            <div class="row"><span>📂</span><span class="file">/sources/</span><span class="size">install.wim · 5,1 GB</span></div>
+            <div class="row"><span>📄</span><span class="file">/sources/ei.cfg</span><span class="size">Pro</span></div>
+            <div class="row"><span>📄</span><span class="file">/setup.exe</span><span class="size">instalador</span></div>
+            <div class="row"><span>📄</span><span class="file">/autorun.inf</span><span class="size">2 KB</span></div>
+          </div>
+        </div>
+
+        <!-- Scene 3: checklist -->
+        <div class="scene" data-title="Nelex ISO Studio — remover programas">
+          <h4>3 · Marcar programas para remover</h4>
+          <p class="cap">Aplicativos pré-instalados encontrados no <code>install.wim</code>. Marcados = removidos na reconstrução.</p>
+          <div class="mock">
+            <div class="row"><span class="check on">✓</span><span class="appname removed">Xbox Game Bar</span><span class="pill gold">remover</span></div>
+            <div class="row"><span class="check on">✓</span><span class="appname removed">Cortana</span><span class="pill gold">remover</span></div>
+            <div class="row"><span class="check on">✓</span><span class="appname removed">Microsoft Solitaire Collection</span><span class="pill gold">remover</span></div>
+            <div class="row"><span class="check off"></span><span class="appname">Microsoft Store</span><span class="pill blue">manter</span></div>
+            <div class="row"><span class="check off"></span><span class="appname">Calculadora</span><span class="pill blue">manter</span></div>
+            <div class="row"><span class="check on">✓</span><span class="appname removed">Clipchamp</span><span class="pill gold">remover</span></div>
+          </div>
+        </div>
+
+        <!-- Scene 4: preset + rebuild -->
+        <div class="scene" data-title="Nelex ISO Studio — preset Mínimo + reconstruir">
+          <h4>4 · Aplicar preset e reconstruir</h4>
+          <p class="cap">Preset <strong>Mínimo</strong> aplicado sobre as marcações manuais. Depois, a reconstrução com DISM/wimlib + oscdimg/xorriso.</p>
+          <div class="mock">
+            <div class="row"><span>🎛️</span><span class="appname">Preset aplicado</span><span class="pill gold">MÍNIMO</span></div>
+            <div class="row"><span>🗑️</span><span class="appname">Itens para remover</span><span style="color:var(--text);font-weight:700">27</span></div>
+            <div class="row"><span>⚙️</span><span class="appname">Recursos a desativar</span><span style="color:var(--text);font-weight:700">6</span></div>
+            <div class="row"><span>💾</span><span class="appname">Tamanho estimado</span><span style="color:var(--text);font-weight:700">4,8 GB</span></div>
+          </div>
+          <div class="bar"><div id="rebuildBar" style="width:0%"></div></div>
+          <div class="bar-label" id="rebuildLabel">Aguardando início da reconstrução…</div>
+        </div>
+
+        <!-- Scene 5: simulated boot -->
+        <div class="scene" data-title="Nelex ISO Studio — boot simulado">
+          <h4>5 · Boot simulado do sistema modificado</h4>
+          <p class="cap">Área de trabalho simulada do resultado: os apps removidos não aparecem. Isto é uma <strong>simulação</strong> — nenhum Windows real está rodando aqui.</p>
+          <div class="desktop">
+            <div class="bootlogo" id="bootLogo">
+              <div class="winmark">🪟</div>
+              <p>Windows 11 Pro — modificado pelo Nelex ISO Studio</p>
+              <div class="spinner"></div>
+            </div>
+            <div class="icons" id="deskIcons" style="display:none">
+              <div class="dicon"><div class="glyph">📁</div>Arquivos</div>
+              <div class="dicon"><div class="glyph">🌐</div>Edge</div>
+              <div class="dicon"><div class="glyph">🛒</div>Store</div>
+              <div class="dicon"><div class="glyph">🧮</div>Calculadora</div>
+              <div class="dicon"><div class="glyph">⚙️</div>Config.</div>
+              <div class="dicon"><div class="glyph">📝</div>Bloco de notas</div>
+            </div>
+            <div class="taskbar">
+              <span class="win">▦</span>
+              <span>🔍 Pesquisar</span>
+              <span style="color:var(--dim)">| Xbox, Cortana e Solitaire removidos ✓</span>
+              <span class="clock" id="deskClock">--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-controls">
+        <button class="btn primary" id="playPauseBtn">⏸ Pausar</button>
+        <button class="btn" id="restartBtn">↻ Reiniciar</button>
+        <div class="progress"><div id="progressBar"></div></div>
+        <span class="step-label" id="stepLabel">1 / 5 — Abrir a ISO</span>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+    <p class="demo-note"><strong>SIMULAÇÃO:</strong> este loop é uma animação. A janela acima não é o aplicativo real nem uma máquina virtual — ela demonstra o fluxo do Studio. O boot mostrado é simulado; o test-boot real (QEMU, RAM limitada) é opcional dentro do aplicativo.</p>
+  </section>
+
+  <section id="how">
+    <h2>Como usar</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Abrir ISO</h3><p>Selecione um <code>.iso</code> do Windows. O Studio lista o conteúdo e detecta a edição.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Marcar para remover</h3><p>Na lista de programas e componentes, marque o que você quer tirar do <code>install.wim</code>.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Aplicar um preset</h3><p>Escolha Mínimo, Gamer ou Privacidade — ou combine o preset com suas marcações manuais.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Reconstruir</h3><p>Extração, remoção via DISM (Windows) ou wimlib (Linux) e nova ISO inicializável via oscdimg ou xorriso.</p></div></div>
+      <div class="step"><div class="n">5</div><div><h3>Execução simulada</h3><p>Veja a área de trabalho simulada do sistema modificado — rotulada como simulação.</p></div></div>
+      <div class="step"><div class="n">6</div><div><h3>Test-boot opcional (QEMU)</h3><p>Prove que a ISO inicializa de verdade, com no máximo 2 GB de RAM. Opcional e com custo real de recursos.</p></div></div>
+    </div>
+  </section>
+
+  <section id="arch">
+    <h2>Arquitetura (resumo)</h2>
+    <p class="lead">Leitor ISO9660 em Python puro · presets definidos em <code>presets.py</code> · reconstrução via DISM/oscdimg ou wimlib/xorriso · simulador (janela mock no app) · QEMU com RAM travada em 1 GB (padrão) / 2 GB (máx.). Detalhes em <code>docs/architecture.md</code>.</p>
+    <div class="cards">
+      <div class="card"><h3>📀 ISO9660 Reader</h3><p>Lê a ISO sem montar, detecta a edição e lista os artefatos de instalação do Windows.</p></div>
+      <div class="card"><h3>🎛️ Presets Engine</h3><p>Presets em <code>presets.py</code>, validados contra o conteúdo real da ISO — nada é removido às cegas.</p></div>
+      <div class="card"><h3>🔧 Rebuild Engine</h3><p>DISM/wimlib para o WIM, oscdimg/xorriso para a ISO inicializável.</p></div>
+      <div class="card"><h3>🖥️ Simulator + QEMU</h3><p>Prévia simulada (sem custo) ou boot real com RAM limitada (com custo).</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Nelex ISO Studio · Licença MIT · Documentação: <a href="limits.md">limits.md</a> · <a href="architecture.md">architecture.md</a><br>
+    Este projeto não inclui arquivos do Windows. Use sua própria ISO licenciada.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+  var titles = scenes.map(function(s){ return s.getAttribute("data-title"); });
+  var labels = ["1 / 5 — Abrir a ISO","2 / 5 — Conteúdo da ISO","3 / 5 — Marcar para remover","4 / 5 — Preset + reconstruir","5 / 5 — Boot simulado"];
+  var DURATION = 5200; // ms per scene
+  var idx = 0, playing = true, timer = null, startedAt = Date.now(), elapsed = 0;
+
+  var titleEl = document.getElementById("demoTitle");
+  var barEl = document.getElementById("progressBar");
+  var labelEl = document.getElementById("stepLabel");
+  var playBtn = document.getElementById("playPauseBtn");
+  var restartBtn = document.getElementById("restartBtn");
+  var dotsEl = document.getElementById("dots");
+  var rebuildBar = document.getElementById("rebuildBar");
+  var rebuildLabel = document.getElementById("rebuildLabel");
+  var bootLogo = document.getElementById("bootLogo");
+  var deskIcons = document.getElementById("deskIcons");
+  var deskClock = document.getElementById("deskClock");
+
+  // dots
+  scenes.forEach(function(_, i){
+    var b = document.createElement("button");
+    b.setAttribute("aria-label", "Ir para a cena " + (i+1));
+    b.addEventListener("click", function(){ goTo(i); });
+    dotsEl.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsEl.children);
+
+  var rebuildTimer = null, bootTimer = null;
+
+  function clearSceneTimers(){
+    if (rebuildTimer){ clearInterval(rebuildTimer); rebuildTimer = null; }
+    if (bootTimer){ clearTimeout(bootTimer); bootTimer = null; }
+  }
+
+  function show(i){
+    idx = i;
+    scenes.forEach(function(s, j){ s.classList.toggle("active", j === i); });
+    dots.forEach(function(d, j){ d.classList.toggle("on", j === i); });
+    titleEl.textContent = titles[i];
+    labelEl.textContent = labels[i];
+    clearSceneTimers();
+    // Scene 4: animate rebuild progress
+    if (i === 3){
+      var p = 0;
+      rebuildBar.style.width = "0%";
+      rebuildLabel.textContent = "Extraindo ISO…";
+      rebuildTimer = setInterval(function(){
+        p += 4;
+        if (p > 100) p = 100;
+        rebuildBar.style.width = p + "%";
+        rebuildLabel.textContent =
+          p < 30 ? "Extraindo ISO… " + p + "%" :
+          p < 65 ? "Removendo AppX via DISM/wimlib… " + p + "%" :
+          p < 95 ? "Reconstruindo ISO (oscdimg/xorriso)… " + p + "%" :
+                   "Concluído: Win11_Pro_Minimal.iso — 4,8 GB ✓";
+        if (p >= 100) { clearInterval(rebuildTimer); rebuildTimer = null; }
+      }, 160);
+    }
+    // Scene 5: boot logo, then desktop icons
+    if (i === 4){
+      bootLogo.style.display = "block";
+      deskIcons.style.display = "none";
+      var now = new Date();
+      deskClock.textContent = ("0"+now.getHours()).slice(-2) + ":" + ("0"+now.getMinutes()).slice(-2);
+      bootTimer = setTimeout(function(){
+        bootLogo.style.display = "none";
+        deskIcons.style.display = "flex";
+      }, 2200);
+    }
+  }
+
+  function tick(){
+    if (!playing) return;
+    var now = Date.now();
+    var frac = (elapsed + (now - startedAt)) / DURATION;
+    if (frac >= 1){ goTo((idx + 1) % scenes.length); return; }
+    barEl.style.width = (frac * 100) + "%";
+  }
+
+  function goTo(i){
+    show(i);
+    elapsed = 0;
+    startedAt = Date.now();
+    barEl.style.width = "0%";
+  }
+
+  function setPlaying(p){
+    playing = p;
+    playBtn.textContent = p ? "⏸ Pausar" : "▶ Reproduzir";
+    if (p){ startedAt = Date.now(); }
+    else { elapsed += Date.now() - startedAt; }
+  }
+
+  playBtn.addEventListener("click", function(){ setPlaying(!playing); });
+  restartBtn.addEventListener("click", function(){ setPlaying(true); goTo(0); });
+
+  show(0);
+  setInterval(tick, 100);
+})();
+</script>
+</body>
+</html>
